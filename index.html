@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Carlos Jaramillo — Protocolo Personalizado</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<!-- Vturb speed preloads -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/7a1c48be-f404-4853-b179-22c8447d0ee6/players/69ed47fe79a9b357d9101d43/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/7a1c48be-f404-4853-b179-22c8447d0ee6/69ed47f155df2a8c627beaaa/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://api.vturb.com.br">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2ecc71;
+    --green-dark: #27ae60;
+    --green-light: #e8f8f0;
+    --navy: #1a2340;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --border: #e5e7eb;
+    --yellow: #f5a623;
+    --yellow-dark: #e09600;
+    --red-accent: #e74c3c;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ========== SCREENS ========== */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ========== LANDING ========== */
+  #screen-landing {
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .landing-inner { max-width: 480px; width: 100%; }
+
+  .avatar-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+  }
+  .avatar-wrap img, .avatar-placeholder {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--green);
+    object-fit: cover;
+    background: #ccc;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .avatar-dot {
+    position: absolute;
+    top: 6px; right: 4px;
+    width: 14px; height: 14px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+  .avatar-check {
+    position: absolute;
+    bottom: 2px; right: 2px;
+    width: 28px; height: 28px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 14px;
+  }
+
+  .doctor-name {
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .verified { color: var(--green); font-size: 16px; }
+  .rating { color: var(--gray); font-size: 14px; margin-bottom: 28px; }
+
+  .landing-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px; font-weight: 400;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .landing-subtitle {
+    font-size: 16px; color: #374151;
+    line-height: 1.6; margin-bottom: 28px;
+  }
+  .landing-subtitle strong { font-weight: 700; }
+
+  .diamond { color: var(--navy); font-size: 20px; margin-bottom: 16px; display: block; }
+
+  .landing-protocol {
+    color: var(--green-dark); font-size: 15px;
+    font-weight: 600; margin-bottom: 32px;
+    line-height: 1.5;
+  }
+
+  .btn-cta {
+    display: block; width: 100%;
+    background: var(--green-dark);
+    color: #fff; font-size: 16px; font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    border: none; cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s;
+    margin-bottom: 20px;
+  }
+  .btn-cta:hover { background: #1e8a4a; transform: translateY(-1px); }
+
+  .trust-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; font-size: 13px; color: var(--gray);
+    flex-wrap: wrap;
+  }
+  .trust-row span { display: flex; align-items: center; gap: 4px; }
+
+  /* ========== QUIZ HEADER ========== */
+  .quiz-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .quiz-header-left { display: flex; align-items: center; gap: 10px; }
+  .quiz-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    background: #ccc;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; overflow: hidden;
+  }
+  .quiz-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .quiz-header-text { font-size: 13px; }
+  .quiz-header-text .title { font-weight: 600; color: var(--navy); }
+  .quiz-header-text .sub { color: var(--gray); font-size: 12px; }
+  .quiz-counter { font-size: 13px; font-weight: 600; color: var(--gray); }
+  .back-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--gray); font-size: 20px; padding: 4px 8px;
+    border-radius: 6px; line-height: 1;
+  }
+  .back-btn:hover { color: var(--navy); background: var(--gray-light); }
+
+  .progress-bar-wrap {
+    height: 4px; background: var(--border);
+    position: sticky; top: 61px; z-index: 9;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--green);
+    transition: width 0.4s ease;
+  }
+
+  /* ========== BANNER ========== */
+  .quiz-banner {
+    background: var(--green-light);
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 13px; font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ========== QUIZ BODY ========== */
+  .quiz-body {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  .question-wrap { max-width: 660px; width: 100%; }
+
+  .q-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; font-weight: 400;
+    text-align: center; line-height: 1.3;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .q-subtitle {
+    text-align: center; color: var(--gray);
+    font-size: 14px; line-height: 1.5;
+    margin-bottom: 32px;
+  }
+
+  /* Single-select options with arrow */
+  .options-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+    cursor: pointer; text-align: left;
+    font-size: 15px; font-weight: 500; color: var(--navy);
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    gap: 12px;
+  }
+  .option-btn:hover { border-color: var(--green); background: var(--green-light); transform: translateX(2px); }
+  .option-btn .arrow { color: var(--gray); font-size: 16px; flex-shrink: 0; }
+
+  /* Multi-select options with radio */
+  .multi-option {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+    cursor: pointer; text-align: left;
+    font-size: 15px; font-weight: 500; color: var(--navy);
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+  .multi-option.selected {
+    border-color: var(--green);
+    background: var(--green-light);
+  }
+  .multi-option .radio-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .multi-option.selected .radio-circle {
+    border-color: var(--green); background: var(--green);
+  }
+  .multi-option.selected .radio-circle::after {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%; background: #fff;
+  }
+
+  .btn-continue {
+    display: block; width: 100%; max-width: 660px;
+    background: var(--green-dark);
+    color: #fff; font-size: 16px; font-weight: 700;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: none; cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .btn-continue:disabled {
+    background: #c4cdd8; cursor: not-allowed;
+  }
+  .btn-continue:not(:disabled):hover { background: #1e8a4a; }
+
+  /* ========== SLIDER ========== */
+  .slider-value {
+    font-size: 56px; font-weight: 800;
+    text-align: center; margin-bottom: 4px;
+    color: var(--navy);
+  }
+  .slider-value span { font-size: 28px; font-weight: 500; color: var(--gray); margin-left: 6px; }
+
+  .slider-row {
+    display: flex; align-items: center; gap: 12px;
+    margin: 16px 0 8px;
+  }
+  .slider-adj {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: #fff;
+    font-size: 22px; font-weight: 600; color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .slider-adj:hover { border-color: var(--yellow); background: #fffbf0; }
+
+  input[type=range] {
+    flex: 1; -webkit-appearance: none; appearance: none;
+    height: 8px; border-radius: 4px; outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--yellow); border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--yellow); border: 2px solid #fff;
+    cursor: pointer;
+  }
+
+  .slider-hint {
+    text-align: center; color: var(--gray); font-size: 13px; margin-bottom: 8px;
+  }
+  .slider-note {
+    text-align: center; color: #374151; font-size: 14px;
+    line-height: 1.5; margin-bottom: 4px;
+  }
+
+  .btn-continue-yellow {
+    display: block; width: 100%;
+    background: var(--yellow);
+    color: #fff; font-size: 16px; font-weight: 700;
+    padding: 18px 24px; border-radius: 12px;
+    border: none; cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s;
+  }
+  .btn-continue-yellow:hover { background: var(--yellow-dark); }
+
+  /* ========== INTERSTITIAL ========== */
+  #screen-interstitial .quiz-body { padding-top: 32px; }
+  .interstitial-wrap { max-width: 600px; width: 100%; }
+
+  .inter-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; text-align: center;
+    color: var(--navy); margin-bottom: 12px; line-height: 1.3;
+  }
+  .inter-highlight {
+    text-align: center; color: var(--green-dark);
+    font-weight: 700; font-size: 16px; margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .inter-card {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--red-accent);
+    border-radius: 12px;
+    padding: 24px; margin-bottom: 16px;
+    line-height: 1.7; font-size: 15px;
+    color: #374151;
+  }
+  .inter-card hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  .inter-card em { font-style: italic; color: var(--gray); }
+  .inter-card strong { font-weight: 700; color: var(--navy); }
+  .inter-card .green { color: var(--green-dark); font-weight: 700; }
+
+  .inter-cta-card {
+    background: var(--green-light);
+    border: 1.5px solid #b2e8cf;
+    border-radius: 12px;
+    padding: 20px; text-align: center;
+    margin-bottom: 24px;
+  }
+  .inter-cta-card p:first-child { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .inter-cta-card p:last-child { color: var(--gray); font-size: 14px; }
+
+  /* ========== LOADING ========== */
+  #screen-loading {
+    align-items: center; justify-content: center;
+    padding: 40px 24px;
+  }
+  .loading-inner { max-width: 520px; width: 100%; }
+
+  .loading-badge {
+    background: var(--green-light);
+    color: var(--green-dark); font-size: 13px; font-weight: 600;
+    padding: 6px 16px; border-radius: 20px;
+    display: inline-block; margin-bottom: 24px;
+  }
+
+  .loading-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px; text-align: center;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .loading-sub {
+    text-align: center; color: var(--gray); font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .loading-card {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 28px;
+  }
+
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    background: var(--gray-light); border-radius: 8px;
+    height: 10px; overflow: hidden; margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--green), var(--green-dark));
+    border-radius: 8px;
+    transition: width 0.8s ease;
+  }
+
+  .step-list { display: flex; flex-direction: column; gap: 12px; }
+  .step-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 16px; border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-size: 14px; color: var(--gray);
+    transition: all 0.4s;
+  }
+  .step-item.done {
+    border-color: #b2e8cf; background: #f0fdf4;
+    color: var(--navy);
+  }
+  .step-item.active {
+    border-color: var(--green); background: var(--green-light);
+    color: var(--navy); font-weight: 500;
+  }
+  .step-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; transition: all 0.4s;
+  }
+  .step-item.done .step-icon {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  .step-item.active .step-icon {
+    border-color: var(--green);
+    animation: spin 1.2s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-warning {
+    background: #fffbf0; border-left: 4px solid var(--yellow);
+    border-radius: 8px; padding: 14px 16px;
+    font-size: 13px; color: #374151;
+    margin-top: 20px; line-height: 1.5;
+  }
+  .loading-warning strong { color: var(--navy); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 640px) {
+    .q-title { font-size: 22px; }
+    .landing-title { font-size: 24px; }
+    .slider-value { font-size: 44px; }
+    .inter-title { font-size: 22px; }
+    .loading-title { font-size: 24px; }
+  }
+
+  /* Slider dynamic background */
+  .slider-track-wrap { position: relative; flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- SCREEN 0: LANDING -->
+<!-- ============================================================ -->
+<div id="screen-landing" class="screen active">
+  <div class="landing-inner">
+    <div class="avatar-wrap">
+      <div class="avatar-placeholder">👨‍⚕️</div>
+      <div class="avatar-dot"></div>
+      <div class="avatar-check">✓</div>
+    </div>
+
+    <div class="doctor-name">Dr. Carlos Jaramillo <span class="verified">✓</span></div>
+    <div class="rating">150 mil valoraciones · 4.8/5 ⭐</div>
+
+    <h1 class="landing-title">Descubre los 3 ingredientes del truco del bicarbonato</h1>
+
+    <p class="landing-subtitle">
+      Recibirás la preparación exacta calibrada para <strong>tu peso</strong>, <strong>tu edad</strong> y <strong>tu nivel de bloqueo</strong>.
+    </p>
+
+    <span class="diamond">◆</span>
+
+    <p class="landing-protocol">Protocolo personalizado del Dr. Carlos — gratis y confidencial</p>
+
+    <button class="btn-cta" onclick="goTo('screen-q1')">
+      RECIBIR MI PREPARACIÓN PERSONALIZADA →
+    </button>
+
+    <div class="trust-row">
+      <span>⏱ 1 minuto</span>
+      <span>🔒 Solo tú lo verás</span>
+      <span>✓ 100% gratis</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q1: Síntomas (multi-select) -->
+<!-- ============================================================ -->
+<div id="screen-q1" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">1/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:10%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Cuál de estos problemas describe tu situación actual?</h2>
+      <p class="q-subtitle">Selecciona todo lo que aplica. Esto determina qué fase del protocolo priorizamos para ti.</p>
+
+      <div class="options-list" id="q1-options">
+        <label class="multi-option" onclick="toggleMulti(this)">
+          <div class="radio-circle"></div>
+          Erecciones que se van antes de terminar
+        </label>
+        <label class="multi-option" onclick="toggleMulti(this)">
+          <div class="radio-circle"></div>
+          Dificultad para lograr la firmeza que tenía antes
+        </label>
+        <label class="multi-option" onclick="toggleMulti(this)">
+          <div class="radio-circle"></div>
+          Pérdida de tamaño o grosor comparado con años atrás
+        </label>
+        <label class="multi-option" onclick="toggleMulti(this)">
+          <div class="radio-circle"></div>
+          Menos deseo o energía sexual que antes
+        </label>
+      </div>
+
+      <button class="btn-continue" id="q1-btn" disabled onclick="goTo('screen-q2')">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q2: Tiempo -->
+<!-- ============================================================ -->
+<div id="screen-q2" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q1')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">2/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:20%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Hace cuánto tiempo empezaste a notar que algo había cambiado?</h2>
+      <p class="q-subtitle">Esto nos ayuda a estimar el nivel de acumulación en tus arterias penianas ⏰</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q3')">
+          <span>Menos de 6 meses — empezó de forma gradual</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q3')">
+          <span>Entre 6 meses y 2 años — fue empeorando poco a poco</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q3')">
+          <span>Entre 2 y 5 años — ya intenté algunas cosas sin resultado</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q3')">
+          <span>Más de 5 años — perdí la esperanza de que mejore</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q3: Mente -->
+<!-- ============================================================ -->
+<div id="screen-q3" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q2')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">3/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:30%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">Cuando el problema ocurre, ¿qué pasa por tu mente en ese momento?</h2>
+      <p class="q-subtitle"></p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q4')">
+          <span>Vergüenza — siento que le estoy fallando a ella</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q4')">
+          <span>Miedo — pienso que esto ya no va a mejorar</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q4')">
+          <span>Frustración — sé que mi cuerpo debería poder responder</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q4')">
+          <span>Desconexión — me estoy alejando de mi pareja por esto</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q4: Frecuencia de pensamiento — con banner -->
+<!-- ============================================================ -->
+<div id="screen-q4" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q3')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">4/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:40%"></div></div>
+  <div class="quiz-banner">⚡ Tu perfil vascular se está construyendo</div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Cuántas veces por semana piensas en este problema — aunque no estés en la cama?</h2>
+      <p class="q-subtitle">El estrés crónico relacionado con esto acelera la acumulación de toxinas vasculares.</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q5')">
+          <span>Casi nunca — solo cuando se presenta la situación</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q5')">
+          <span>Algunas veces — está en el fondo de mi mente</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q5')">
+          <span>Frecuentemente — me preocupa antes de cada situación íntima</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q5')">
+          <span>Todo el tiempo — afecta cómo me siento conmigo mismo cada día</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q5: Qué intentaste -->
+<!-- ============================================================ -->
+<div id="screen-q5" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q4')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">5/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:50%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Qué intentaste antes para resolver esto?</h2>
+      <p class="q-subtitle">Importante: esto nos permite excluir lo que ya no te funcionó y calibrar solo lo que sí puede funcionar para tu caso.</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-interstitial')">
+          <span>Nada todavía — es la primera vez que busco una solución</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-interstitial')">
+          <span>Viagra, Cialis u otras pastillas — funcionaron poco o dejaron de funcionar</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-interstitial')">
+          <span>Suplementos naturales — probé varios sin resultado consistente</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-interstitial')">
+          <span>Médicos o tratamientos formales — sin resultados duraderos</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN INTERSTITIAL: Viagra / Placas -->
+<!-- ============================================================ -->
+<div id="screen-interstitial" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q5')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">5/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:50%"></div></div>
+
+  <div class="quiz-body">
+    <div class="interstitial-wrap">
+      <h2 class="inter-title">Lo que Viagra, los suplementos y todo lo demás tienen en común:</h2>
+      <p class="inter-highlight">
+        Ninguno toca las placas cristalizadas.<br>
+        Y sin disolver las placas, ninguno puede funcionar.
+      </p>
+
+      <div class="inter-card">
+        <p>Todos los tratamientos convencionales atacan el síntoma — la falta de flujo en el momento.</p>
+        <p>Ninguno ataca la causa — <strong>la obstrucción acumulada durante años</strong> dentro de tus arterias.</p>
+        <hr>
+        <p><em>Es como secar el piso mientras el grifo sigue abierto. Puedes secar todo el día. El problema no desaparece hasta que cierras el grifo.</em></p>
+        <hr>
+        <p><strong>Las placas cristalizadas son el grifo abierto.</strong><br>
+        <span class="green">El protocolo es lo que lo cierra.</span></p>
+      </div>
+
+      <div class="inter-cta-card">
+        <p>Por eso nada funcionó antes.<br>Y por eso esto <strong>sí va a funcionar.</strong></p>
+        <p>Termina el análisis y recibe el protocolo calibrado exactamente para tu caso.</p>
+      </div>
+
+      <button class="btn-cta" onclick="goTo('screen-q6')" style="max-width:600px;">
+        CONTINUAR MI ANÁLISIS →
+      </button>
+
+      <div class="trust-row" style="margin-top:12px;">
+        <span>🔒 Confidencial</span>
+        <span>⏱ Menos de 1 min</span>
+        <span>✓ Ya casi terminas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q6: Última vez que funcionó -->
+<!-- ============================================================ -->
+<div id="screen-q6" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-interstitial')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">6/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:60%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Cuándo fue la última vez que tu cuerpo respondió exactamente como querías?</h2>
+      <p class="q-subtitle">Esta información calibra la intensidad del primer ingrediente en tu protocolo.</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q7')">
+          <span>Hace menos de 1 año — todavía recuerdo cómo era</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q7')">
+          <span>Entre 1 y 3 años — fue cambiando gradualmente</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q7')">
+          <span>Entre 3 y 5 años — ya no recuerdo bien cómo era antes</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q7')">
+          <span>Hace más de 5 años — siento que siempre fue así</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q7: Pareja — con banner -->
+<!-- ============================================================ -->
+<div id="screen-q7" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q6')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">7/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:70%"></div></div>
+  <div class="quiz-banner">🔥 ¡Casi listo! Solo faltan 3 preguntas para tu protocolo</div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">Una pregunta directa: ¿tu pareja sabe que estás buscando una solución?</h2>
+      <p class="q-subtitle">Esto nos ayuda a entender el nivel de presión externa que estás manejando.</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q8')">
+          <span>Sí — lo hablamos y ella me apoya</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q8')">
+          <span>Sí — lo sabe pero es un tema tenso entre nosotros</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q8')">
+          <span>No — no quiero preocuparla o que me juzgue</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q8')">
+          <span>No tengo pareja actualmente — pero quiero estar preparado</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q8: Edad -->
+<!-- ============================================================ -->
+<div id="screen-q8" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q7')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">8/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:80%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap">
+      <h2 class="q-title">¿Cuál es tu edad?</h2>
+      <p class="q-subtitle">La edad determina qué fase de cristalización vascular es más probable en tu caso y la potencia exacta de cada ingrediente.</p>
+
+      <div class="options-list">
+        <button class="option-btn" onclick="goTo('screen-q9')">
+          <span>25-35 años</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q9')">
+          <span>36-50 años</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q9')">
+          <span>51-65 años</span>
+          <span class="arrow">›</span>
+        </button>
+        <button class="option-btn" onclick="goTo('screen-q9')">
+          <span>66+ años</span>
+          <span class="arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q9: Peso — slider amarelo -->
+<!-- ============================================================ -->
+<div id="screen-q9" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q8')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">9/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:90%"></div></div>
+  <div class="quiz-banner">🎯 Último dato para calibrar tu receta personalizada</div>
+
+  <div class="quiz-body">
+    <div class="question-wrap" style="text-align:center;">
+      <h2 class="q-title">Último paso antes de tu protocolo: ¿cuánto pesas?</h2>
+      <p class="q-subtitle">La proporción exacta del primer ingrediente se calcula directamente con tu peso. Un gramo de diferencia puede cambiar el resultado.</p>
+
+      <div class="slider-value"><span id="peso-val">70</span><span>kg</span></div>
+
+      <div class="slider-row">
+        <button class="slider-adj" onclick="adjustSlider('peso-slider', -1)">−</button>
+        <input type="range" id="peso-slider" min="40" max="150" value="70"
+          oninput="updateSlider('peso-val', this.value, this)"
+          style="background: linear-gradient(to right, #f5a623 0%, #f5a623 33%, #e5e7eb 33%, #e5e7eb 100%);">
+        <button class="slider-adj" onclick="adjustSlider('peso-slider', 1)">+</button>
+      </div>
+      <p class="slider-hint">Desliza o usa los botones para ajustar</p>
+      <p class="slider-note">Basándonos en esto, ajustaremos la dosis ideal para obtener los mejores resultados.</p>
+
+      <button class="btn-continue-yellow" onclick="goTo('screen-q10')">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN Q10: Estatura — slider amarelo -->
+<!-- ============================================================ -->
+<div id="screen-q10" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-header-left">
+      <button class="back-btn" onclick="goTo('screen-q9')">←</button>
+      <div class="quiz-avatar">👨‍⚕️</div>
+      <div class="quiz-header-text">
+        <div class="title">Analizando síntomas</div>
+        <div class="sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="quiz-counter">10/10</div>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+
+  <div class="quiz-body">
+    <div class="question-wrap" style="text-align:center;">
+      <h2 class="q-title">¿Y cuál es tu estatura?</h2>
+      <p class="q-subtitle">Con tu peso y estatura calculamos tu índice de masa corporal vascular — el factor final que determina el timing exacto de activación entre el segundo y el tercer ingrediente.</p>
+
+      <div class="slider-value"><span id="altura-val">155</span><span>cm</span></div>
+
+      <div class="slider-row">
+        <button class="slider-adj" onclick="adjustSlider('altura-slider', -1)">−</button>
+        <input type="range" id="altura-slider" min="140" max="210" value="155"
+          oninput="updateSlider('altura-val', this.value, this)"
+          style="background: linear-gradient(to right, #f5a623 0%, #f5a623 33%, #e5e7eb 33%, #e5e7eb 100%);">
+        <button class="slider-adj" onclick="adjustSlider('altura-slider', 1)">+</button>
+      </div>
+      <p class="slider-hint">Desliza o usa los botones para ajustar</p>
+      <p class="slider-note">Con esto calcularemos la cantidad exacta de ingredientes para tu cuerpo.</p>
+
+      <button class="btn-continue-yellow" onclick="startLoading()">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCREEN LOADING -->
+<!-- ============================================================ -->
+<div id="screen-loading" class="screen">
+  <div class="loading-inner" style="text-align:center;">
+    <div class="loading-badge">✍ Procesando Análisis Clínico</div>
+    <h2 class="loading-title">Calculando Tu Protocolo</h2>
+    <p class="loading-sub">Por favor espera mientras personalizamos tu tratamiento</p>
+
+    <div class="loading-card">
+      <div class="progress-label">
+        <span>Progreso</span>
+        <span id="pct-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="pct-bar" style="width:0%"></div>
+      </div>
+
+      <div class="step-list" id="step-list">
+        <div class="step-item" id="step-1">
+          <div class="step-icon">○</div>
+          <span>Analizando tu historial de síntomas y tiempo de evolución...</span>
+        </div>
+        <div class="step-item" id="step-2">
+          <div class="step-icon">○</div>
+          <span>Calculando nivel de cristalización vascular acumulada...</span>
+        </div>
+        <div class="step-item" id="step-3">
+          <div class="step-icon">○</div>
+          <span>Determinando fase de acumulación y calibrando proporciones del Ingrediente 1...</span>
+        </div>
+        <div class="step-item" id="step-4">
+          <div class="step-icon">○</div>
+          <span>Ajustando timing de activación entre Ingrediente 2 e Ingrediente 3 para tu índice de masa corporal vascular...</span>
+        </div>
+        <div class="step-item" id="step-5">
+          <div class="step-icon">○</div>
+          <span>✅ Protocolo personalizado listo. Tu receta tiene proporciones específicas para tu perfil.</span>
+        </div>
+      </div>
+
+      <div class="loading-warning">
+        ⚠️ <strong>IMPORTANTE:</strong> Tu receta tiene proporciones específicas para tu perfil. No compartas con otros — es tuya.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // -------- NAVIGATION --------
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // -------- MULTI-SELECT --------
+  function toggleMulti(el) {
+    el.classList.toggle('selected');
+    const parent = el.closest('.options-list') || el.parentElement;
+    const anySelected = parent.querySelectorAll('.multi-option.selected').length > 0;
+    const btn = document.getElementById('q1-btn');
+    if (btn) btn.disabled = !anySelected;
+  }
+
+  // -------- SLIDERS --------
+  function updateSlider(valId, val, input) {
+    document.getElementById(valId).textContent = val;
+    const min = +input.min, max = +input.max, v = +val;
+    const pct = ((v - min) / (max - min)) * 100;
+    input.style.background = `linear-gradient(to right, #f5a623 0%, #f5a623 ${pct}%, #e5e7eb ${pct}%, #e5e7eb 100%)`;
+  }
+
+  function adjustSlider(sliderId, delta) {
+    const s = document.getElementById(sliderId);
+    const newVal = Math.min(+s.max, Math.max(+s.min, +s.value + delta));
+    s.value = newVal;
+    const valId = sliderId === 'peso-slider' ? 'peso-val' : 'altura-val';
+    updateSlider(valId, newVal, s);
+  }
+
+  // -------- LOADING ANIMATION --------
+  function startLoading() {
+    goTo('screen-loading');
+
+    const steps = [
+      { id: 'step-1', pct: 20, delay: 600 },
+      { id: 'step-2', pct: 40, delay: 1800 },
+      { id: 'step-3', pct: 60, delay: 3200 },
+      { id: 'step-4', pct: 80, delay: 4800 },
+      { id: 'step-5', pct: 100, delay: 6200 },
+    ];
+
+    steps.forEach((step, i) => {
+      // activate current
+      setTimeout(() => {
+        if (i > 0) {
+          document.getElementById(steps[i-1].id).classList.remove('active');
+          document.getElementById(steps[i-1].id).classList.add('done');
+          document.getElementById(steps[i-1].id).querySelector('.step-icon').textContent = '✓';
+        }
+        const el = document.getElementById(step.id);
+        el.classList.add('active');
+        el.querySelector('.step-icon').textContent = '↻';
+        animatePct(step.pct);
+      }, step.delay);
+    });
+
+    // final done
+    setTimeout(() => {
+      const last = document.getElementById('step-5');
+      last.classList.remove('active');
+      last.classList.add('done');
+      last.querySelector('.step-icon').textContent = '✓';
+    }, 7800);
+
+    // Redirecionar para tela de resultado
+    setTimeout(() => goTo('screen-resultado'), 9200);
+  }
+
+  function animatePct(target) {
+    const bar = document.getElementById('pct-bar');
+    const label = document.getElementById('pct-label');
+    const current = parseInt(bar.style.width) || 0;
+    let v = current;
+    const step = (target - current) / 30;
+    const timer = setInterval(() => {
+      v = Math.min(target, v + step);
+      bar.style.width = v + '%';
+      label.textContent = Math.round(v) + '%';
+      if (v >= target) clearInterval(timer);
+    }, 20);
+  }
+
+  // Init sliders
+  document.addEventListener('DOMContentLoaded', () => {
+    updateSlider('peso-val', 70, document.getElementById('peso-slider'));
+    updateSlider('altura-val', 155, document.getElementById('altura-slider'));
+  });
+</script>
+
+<!-- ============================================================ -->
+<!-- SCREEN RESULTADO: Vídeo + Comentários -->
+<!-- ============================================================ -->
+<style>
+  #screen-resultado { background:#fff; min-height:100vh; }
+
+  .resultado-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 20px;
+    background:#1c1c1c;
+    border-bottom:1px solid #333;
+  }
+  .resultado-header-left { display:flex; align-items:center; gap:10px; }
+  .resultado-avatar {
+    width:34px; height:34px; border-radius:50%;
+    background:#444; display:flex; align-items:center; justify-content:center;
+    font-size:18px;
+  }
+  .r-title { font-size:13px; font-weight:700; color:#fff; }
+  .r-sub   { font-size:11px; color:#999; }
+  .resultado-badge {
+    background:#27ae60; color:#fff;
+    font-size:12px; font-weight:700;
+    padding:5px 12px; border-radius:6px;
+  }
+
+  .resultado-body {
+    max-width:860px; margin:0 auto; padding:28px 20px 64px;
+  }
+
+  .resultado-titulo {
+    text-align:center; font-size:18px; font-weight:600;
+    color:#1a2340; margin-bottom:20px; line-height:1.4;
+  }
+  .resultado-titulo .dr { color:#27ae60; }
+
+  .video-wrap { display:flex; justify-content:center; margin-bottom:20px; }
+
+  .btn-quiero {
+    display:block; width:100%; max-width:400px;
+    margin:0 auto 36px;
+    background:#2ecc71; color:#fff;
+    font-size:15px; font-weight:800; text-transform:uppercase;
+    letter-spacing:.5px; padding:18px 20px; border-radius:8px;
+    border:none; cursor:pointer; text-align:center;
+    box-shadow:0 4px 18px rgba(46,204,113,.4);
+    transition:background .2s, transform .1s;
+  }
+  .btn-quiero:hover { background:#27ae60; transform:translateY(-2px); }
+
+  .comentarios-titulo {
+    font-size:14px; font-weight:700; color:#1a2340;
+    margin-bottom:14px; padding-bottom:10px;
+    border-bottom:1px solid #e5e7eb;
+  }
+
+  .comment-item {
+    display:flex; gap:12px; padding:14px 0;
+    border-bottom:1px solid #f3f4f6;
+  }
+
+  .c-avatar {
+    width:38px; height:38px; border-radius:50%;
+    flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:15px;
+  }
+  .c-a1 { background:linear-gradient(135deg,#667eea,#764ba2); }
+  .c-a2 { background:linear-gradient(135deg,#f093fb,#f5576c); }
+  .c-a3 { background:linear-gradient(135deg,#4facfe,#00f2fe); }
+  .c-a4 { background:linear-gradient(135deg,#43e97b,#38f9d7); }
+  .c-a5 { background:linear-gradient(135deg,#fa709a,#fee140); }
+
+  .c-name { font-size:13px; font-weight:700; color:#1877f2; margin-bottom:3px; }
+  .c-text { font-size:14px; color:#1c1e21; line-height:1.5; margin-bottom:6px; }
+  .c-actions { display:flex; gap:10px; align-items:center; font-size:12px; color:#65676b; flex-wrap:wrap; }
+  .c-actions span { cursor:pointer; }
+  .c-actions span:hover { text-decoration:underline; }
+  .c-likes { display:flex; align-items:center; gap:4px; }
+  .like-ic {
+    background:linear-gradient(135deg,#1877f2,#06c6f5);
+    color:#fff; border-radius:50%;
+    width:16px; height:16px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:9px;
+  }
+</style>
+
+<div id="screen-resultado" class="screen">
+  <div class="resultado-header">
+    <div class="resultado-header-left">
+      <div class="resultado-avatar">👨‍⚕️</div>
+      <div>
+        <div class="r-title">Diagnóstico finalizado</div>
+        <div class="r-sub">Dr. Carlos Jaramillo</div>
+      </div>
+    </div>
+    <div class="resultado-badge">✅ Completo</div>
+  </div>
+
+  <div class="resultado-body">
+    <p class="resultado-titulo">
+      Mira lo que el <span class="dr">Doctor</span> tiene que decir sobre tu diagnóstico
+    </p>
+
+    <div class="video-wrap">
+      <vturb-smartplayer id="vid-69ed47fe79a9b357d9101d43" style="display:block;margin:0 auto;width:100%;max-width:400px;"></vturb-smartplayer>
+    </div>
+
+    <button class="btn-quiero">¡QUIERO CURAR MI IMPOTENCIA!</button>
+
+    <div class="comentarios-titulo">Comentarios de Usuarios</div>
+
+    <div>
+      <div class="comment-item">
+        <div class="c-avatar c-a1">A</div>
+        <div>
+          <div class="c-name">António García</div>
+          <div class="c-text">Honestamente pensé que este tipo de cosas eran una estafa, pero maldita sea... ¡esta cosa realmente funciona! En menos de 1 semana me convertí en un toro en la cama y debo decir que estoy MUY feliz con los resultados. Mi esposa también.</div>
+          <div class="c-actions"><span>Me gusta</span><span>·</span><span>Responder</span><span>·</span><span class="c-likes"><span class="like-ic">👍</span> 13</span><span>·</span><span>1 h</span></div>
+        </div>
+      </div>
+      <div class="comment-item">
+        <div class="c-avatar c-a2">M</div>
+        <div>
+          <div class="c-name">Manuel Rodríguez</div>
+          <div class="c-text">Hombre, al principio era escéptico, pero después de dos semanas, ¡la diferencia es increíble! Mi confianza se disparó por las nubes y mi chica definitivamente se dio cuenta. ¡Ojalá hubiera encontrado esto antes!</div>
+          <div class="c-actions"><span>Me gusta</span><span>·</span><span>Responder</span><span>·</span><span class="c-likes"><span class="like-ic">👍</span> 66</span><span>·</span><span>1 h</span></div>
+        </div>
+      </div>
+      <div class="comment-item">
+        <div class="c-avatar c-a3">J</div>
+        <div>
+          <div class="c-name">José González</div>
+          <div class="c-text">No voy a mentir, estuve inseguro durante años. ¿Ahora? No más ansiedad cuando llega el momento de actuar. Si estás indeciso, inténtalo. Te lo agradecerás más tarde.</div>
+          <div class="c-actions"><span>Me gusta</span><span>·</span><span>Responder</span><span>·</span><span class="c-likes"><span class="like-ic">👍</span> 25</span><span>·</span><span>1 h</span></div>
+        </div>
+      </div>
+      <div class="comment-item">
+        <div class="c-avatar c-a4">F</div>
+        <div>
+          <div class="c-name">Francisco Fernandez</div>
+          <div class="c-text">Estaba a punto de gastar $$$ en algo loco, pero primero le di una oportunidad a esto... me alegro de haberlo hecho. Me tomó algunas semanas, pero mi tamaño y resistencia ahora están en otro nivel. Confianza = 1000%.</div>
+          <div class="c-actions"><span>Me gusta</span><span>·</span><span>Responder</span><span>·</span><span class="c-likes"><span class="like-ic">👍</span> 71</span><span>·</span><span>1 h</span></div>
+        </div>
+      </div>
+      <div class="comment-item">
+        <div class="c-avatar c-a5">D</div>
+        <div>
+          <div class="c-name">David Lopez</div>
+          <div class="c-text">Nunca pensé que estaría escribiendo algo como esto, pero allá vamos. De hecho, veo la diferencia, y no soy solo yo: mi chica me dijo directamente que ella también lo sentía. ¡Un cambio de juego!</div>
+          <div class="c-actions"><span>Me gusta</span><span>·</span><span>Responder</span><span>·</span><span class="c-likes"><span class="like-ic">👍</span> 19</span><span>·</span><span>1 h</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Vturb player script -->
+<script type="text/javascript">
+  var s=document.createElement("script");
+  s.src="https://scripts.converteai.net/7a1c48be-f404-4853-b179-22c8447d0ee6/players/69ed47fe79a9b357d9101d43/v4/player.js";
+  s.async=true;
+  document.head.appendChild(s);
+</script>
+
+</body>
+</html>
